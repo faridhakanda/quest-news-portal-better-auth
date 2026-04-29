@@ -1,7 +1,6 @@
 
 import dns from "node:dns";
-dns.setServers(['8.8.8.8', '8.8.4.4']);
-
+dns.setServers(["8.8.8.8", "8.8.4.4"]);
 
 import { Geist, Geist_Mono, Montserrat, Poppins } from "next/font/google";
 import "./globals.css";
