@@ -38,7 +38,7 @@ const Register = () => {
         email: data.email,
         password: data.password,
         photo: data.photo,
-        callbackURL: '/login',
+        callbackURL: 'https://quest-news-portal-better-auth.vercel.app/login',
 
     });
     console.log(res, error);
