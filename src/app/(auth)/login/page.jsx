@@ -20,7 +20,7 @@ const Login = () => {
         email: data.email,
         password: data.password,
         rememberMe: true,
-        callbackURL: 'https://quest-news-portal-better-auth.vercel.app',
+        callbackURL: '/',
     });
     if (res) {
         toast.success('user login successfully!');
