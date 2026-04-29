@@ -1,17 +1,27 @@
+'use client'
 import Link from 'next/link';
 import React from 'react';
 import userAvatar from "@/assets/user.png"
 import Image from 'next/image';
 import NavLink from './navlink';
+import { authClient } from '@/lib/auth-client';
+import { router } from 'better-auth/api';
 
-const Navbar = () => {
+const Navbar =  () => {
+
+    const { data: session, isPending } = authClient.useSession();
+    console.log(session, "session");
+    const user = session?.user;
+    console.log(user, "user");
     return (
-        <div className='flex  items-center container mx-auto justify-center'>
+        <div className='flex  py-2  items-center container mx-auto justify-center'>
             <div></div>
+            
             <ul className='mx-auto text-[#647489] flex justify-center space-x-4'>
                 <li>
                     <NavLink href="/">Home</NavLink>
                 </li>
+               
                 <li>
                     <NavLink className={"text-yellow-500"} href="/about-us">About</NavLink>
                 </li>
@@ -19,12 +29,27 @@ const Navbar = () => {
                     <NavLink href="/career">Career</NavLink>
                 </li>
             </ul>
-            <div className='flex space-x-2'>
-                <Image src={userAvatar} alt="user avatar" width={32} height={32} />
-                <button className='btn btn-info'>
-                    <Link href="/login">Login</Link>
+            {isPending ? <span className="flex flex-col  items-center justify-center mx-auto loading loading-spinner loading-xl"></span> : user ? 
+                <div className='flex space-x-2 items-center'>
+                <Image src={user.photo || userAvatar} alt="user avatar" width={32} height={32} />
+                <h2>{user.name}</h2>
+                <button 
+                    className='btn btn-info'
+                    onClick={async () => {
+                        await authClient.signOut()
+                    }}
+                >
+                    <Link href="/login">Logout</Link>
                 </button>
-            </div>
+                
+                
+            </div> :
+            <button className='btn btn-info'>
+                <Link href={"/login"}>Login</Link>
+            </button>
+            
+            }
+            
         </div>
     );
 };

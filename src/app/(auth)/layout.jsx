@@ -1,12 +1,13 @@
 import Navbar from '@/components/navbar';
 import React from 'react';
 import { montserrat } from '../layout';
+import { ToastContainer } from 'react-toastify';
 const AuthLayout = ({children}) => {
     return (
         <div className={`${montserrat.className}`}>
             <Navbar />
-            <h2>Heder Auth</h2>
             {children}
+            <ToastContainer />
         </div>
     );
 };
