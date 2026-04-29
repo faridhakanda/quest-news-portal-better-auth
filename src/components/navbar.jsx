@@ -1,6 +1,5 @@
 'use client'
-import dns from "node:dns";
-dns.setServers(["8.8.8.8", "8.8.4.4"]);
+
 import Link from 'next/link';
 import React from 'react';
 import userAvatar from "@/assets/user.png"
